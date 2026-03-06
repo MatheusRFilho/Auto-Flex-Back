@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "AutoFlex API",
+    "description": "Inventory Control API — Products, Raw Materials, Ingredients and Production Suggestion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List all products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products",
+            "description": "Returns all registered products"
+          }
+        },
+        {
+          "name": "Get product by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/1",
+            "description": "Returns a single product by its ID"
+          }
+        },
+        {
+          "name": "Create product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Premium Chair\",\n  \"price\": 500.00\n}"
+            },
+            "description": "Creates a new product"
+          }
+        },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/products/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Premium Chair Updated\",\n  \"price\": 550.00\n}"
+            },
+            "description": "Updates name and/or price of a product"
+          }
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/products/1",
+            "description": "Deletes a product by its ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Raw Materials",
+      "item": [
+        {
+          "name": "List all raw materials",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/raw-materials",
+            "description": "Returns all registered raw materials"
+          }
+        },
+        {
+          "name": "Get raw material by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/raw-materials/1",
+            "description": "Returns a single raw material by its ID"
+          }
+        },
+        {
+          "name": "Create raw material",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/raw-materials",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Wood\",\n  \"stockQuantity\": 150.00\n}"
+            },
+            "description": "Creates a new raw material"
+          }
+        },
+        {
+          "name": "Update raw material",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/raw-materials/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hardwood\",\n  \"stockQuantity\": 200.00\n}"
+            },
+            "description": "Updates name and/or stockQuantity of a raw material"
+          }
+        },
+        {
+          "name": "Delete raw material",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/raw-materials/1",
+            "description": "Deletes a raw material by its ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Ingredients",
+      "item": [
+        {
+          "name": "List ingredients of a product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/1/ingredients",
+            "description": "Returns all raw material associations for a given product"
+          }
+        },
+        {
+          "name": "Add ingredient to product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/products/1/ingredients",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rawMaterialId\": 1,\n  \"quantity\": 3.5\n}"
+            },
+            "description": "Associates a raw material to a product with the required quantity per unit"
+          }
+        },
+        {
+          "name": "Update ingredient quantity",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/products/1/ingredients/1",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 5.0\n}"
+            },
+            "description": "Updates the required quantity of a raw material for a product"
+          }
+        },
+        {
+          "name": "Remove ingredient from product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/products/1/ingredients/1",
+            "description": "Removes the association between a raw material and a product"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Production",
+      "item": [
+        {
+          "name": "Get production suggestion",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/production/suggestion",
+            "description": "Returns which products can be produced with current stock, prioritized by highest price. Includes quantity per product and total production value."
+          }
+        }
+      ]
+    }
+  ]
+}
